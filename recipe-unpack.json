@@ -1,0 +1,9 @@
+{
+    "drupal/easy_email_text_format": "1.1.1",
+    "drupal/easy_email_types_default": "1.0.4",
+    "drupal/easy_email_types_core": "1.0.6",
+    "drupal/easy_email_standard": "1.0.6",
+    "drupal/easy_email_express": "1.0.6",
+    "drupal/drupal_cms_site_template_base": "2.3.1",
+    "drupal/drupal_cms_blank": "2.3.1"
+}
