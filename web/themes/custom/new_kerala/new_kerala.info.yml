@@ -1,0 +1,19 @@
+name: 'New Kerala'
+type: theme
+description: 'Custom Amazon-style subtheme for NEW KERALA store.'
+core_version_requirement: ^10 || ^11
+base theme: belgrade
+
+regions:
+  navigation: 'Navigation'
+  top_bar: 'Top bar'
+  header: 'Header'
+  highlighted: 'Highlighted'
+  help: 'Help'
+  content: 'Content'
+  sidebar_first: 'Primary'
+  sidebar_second: 'Secondary'
+  footer: 'Footer'
+  page_top: 'Page top'
+  page_bottom: 'Page bottom'
+  hidden: 'HIDDEN'
