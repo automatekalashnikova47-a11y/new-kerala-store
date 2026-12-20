@@ -1,0 +1,73 @@
+{%
+  set classes = [
+    'nk-product-page',
+    'pb-5',
+    'mb-5',
+  ]
+%}
+
+<article{{ attributes.addClass(classes) }}>
+  <div class="nk-product-card">
+    <div class="row g-4 g-lg-5 align-items-start">
+
+      {# LEFT COLUMN: Sticky Gallery + Trust Badges #}
+      <div class="col-lg-5 col-md-6">
+        <div class="nk-gallery-sticky">
+          <div class="nk-gallery-box">
+            {% if product.variation_images|render is not empty %}
+              {{- product.variation_images -}}
+            {% else %}
+              {{- product.images -}}
+            {% endif %}
+          </div>
+          <div class="nk-trust-strip">
+            <span>&#10003; 100% Natural</span>
+            <span>&#10003; Hygienically Sealed</span>
+            <span>&#10003; India &amp; Kuwait Express</span>
+          </div>
+        </div>
+      </div>
+
+      {# RIGHT COLUMN: Top-Tier Product Showcase & Buy Box #}
+      <div class="col-lg-7 col-md-6">
+        <div class="nk-meta-pills">
+          {{- product.field_category -}}
+          {{- product.field_origin -}}
+        </div>
+
+        <h1 class="nk-product-title">{{- product.title -}}</h1>
+
+        <div class="nk-rating-row">
+          {{- product.rate_product_rating -}}
+        </div>
+
+        <div class="nk-price-box">
+          <div class="nk-price-value">{{- product.variation_price -}}</div>
+          <div class="nk-stock-pill">&#10003; In Stock &bull; Free Delivery on Orders 10 KWD+</div>
+        </div>
+
+        <div class="nk-description">
+          {{- product.body -}}
+        </div>
+
+        <div class="nk-buy-box">
+          {{- product.variations -}}
+        </div>
+
+        <div class="nk-highlights-box">
+          {{- product.field_highlights -}}
+        </div>
+
+        {{- product|without('variation_attributes', 'images', 'variation_images', 'title', 'variation_price', 'product_categories', 'brand', 'special_categories', 'field_category', 'field_origin', 'rate_product_rating', 'body', 'variations', 'field_highlights', 'field_customer_reviews') -}}
+      </div>
+
+    </div>
+  </div>
+
+  {# FULL-WIDTH BOTTOM SECTION: Customer Reviews & Comment Form #}
+  {% if product.field_customer_reviews|render is not empty %}
+    <div class="nk-reviews-section">
+      {{- product.field_customer_reviews -}}
+    </div>
+  {% endif %}
+</article>
